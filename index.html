@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Trantibum Chaos: Duta 110</title>
+
+  <!-- Stylesheets (100% Offline via ./vendor/) -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/hud.css" />
+  <link rel="stylesheet" href="css/dialogue.css" />
+  <link rel="stylesheet" href="css/minigame.css" />
+  <link rel="stylesheet" href="css/controls.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+</head>
+<body>
+  <!-- Mount Point Canvas Phaser -->
+  <div id="game-container"></div>
+
+  <!-- Layer UI Overlay (HTML/CSS di atas Canvas) -->
+  <div id="ui-overlay" aria-hidden="false"></div>
+
+  <!-- Portrait Guard Overlay (Mobile Orientation Lock) -->
+  <div id="portrait-guard" role="alert" aria-live="polite">
+    <div class="portrait-card">
+      <div class="portrait-icon" aria-hidden="true">📱↻</div>
+      <h1>Putar HP ke Landscape</h1>
+      <p>Game <strong>Trantibum Chaos: Duta 110</strong> dirancang untuk layar mendatar (16:9). Putar perangkat kamu untuk melanjutkan patroli.</p>
+    </div>
+  </div>
+
+  <!-- Phaser 3.80.1 Lokal (100% Offline-Ready) -->
+  <script src="./vendor/phaser.min.js"></script>
+
+  <!-- Entry Point ES6 Module -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

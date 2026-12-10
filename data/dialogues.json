@@ -1,0 +1,587 @@
+{
+  "kasus_cilok_intro": {
+    "nodes": {
+      "start": {
+        "speaker": "Bang Udin (Cilok)",
+        "portrait": "bang_udin",
+        "expression": "netral",
+        "text": "Eh dek Prabu, pagi-pagi udah rapi amat. Tenang aja, gerobak abang cuma makan separuh gerbang SMAN 110 doang kok. Anak-anak masih bisa miring-miring dikit lewat samping.",
+        "choices": [
+          {
+            "label": "Ajak adu pantun biar geser ke pinggir [Persuasif]",
+            "action": {
+              "type": "start_minigame",
+              "game": "adu_pantun",
+              "missionId": "m_cilok",
+              "onWinNode": "respon_luluh",
+              "onLoseNode": "respon_gagal"
+            }
+          },
+          {
+            "label": "Ancam bakal didata dan diusir sekarang juga [Tegas]",
+            "next": "respon_kesal"
+          },
+          {
+            "label": "Panggil Backup Satpol PP! [Eskalasi]",
+            "action": {
+              "type": "call_backup",
+              "severity": "RINGAN",
+              "missionId": "m_cilok",
+              "onCompleteNode": "respon_komandan_ngomel"
+            }
+          }
+        ]
+      },
+      "respon_luluh": {
+        "speaker": "Bang Udin (Cilok)",
+        "portrait": "bang_udin",
+        "expression": "senang",
+        "text": "Buset, pantun lu cakep bener dek, kalah telak abang. Yaudah abang geser ke pinggir jalan Bendungan Melayu deh biar nggak bikin macet. Ntar istirahat beli cilok lima rebu ya.",
+        "effects": { "energi": -15, "ketertiban": 15, "respek_warga": 15 },
+        "setFlag": "gerobak_tertib",
+        "completeMission": "m_cilok",
+        "next": null
+      },
+      "respon_gagal": {
+        "speaker": "Bang Udin (Cilok)",
+        "portrait": "bang_udin",
+        "expression": "kaget",
+        "text": "Apaan tuh pantun nggak nyambung sama sekali. Coba lu mikir dulu deh dek, balik lagi nanti kalau udah nemu rima yang bener.",
+        "effects": { "energi": -10 },
+        "next": null
+      },
+      "respon_kesal": {
+        "speaker": "Bang Udin (Cilok)",
+        "portrait": "bang_udin",
+        "expression": "kesal",
+        "text": "Waduh galak amat kayak penagih utang. Iya dah abang geser sekarang, tapi besok-besok jangan harap dapet bonus saos kacang ya.",
+        "effects": { "energi": -10, "ketertiban": 12, "respek_warga": -15 },
+        "setFlag": "gerobak_tertib",
+        "completeMission": "m_cilok",
+        "next": null
+      },
+      "respon_komandan_ngomel": {
+        "speaker": "Pak Komandan (Satpol PP)",
+        "portrait": "pak_komandan",
+        "expression": "kesal",
+        "text": "ASTAGA! Saya ngebut dari kantor kecamatan kirain ada tawuran, taunya cuma gerobak cilok depan gerbang. Darah tinggi saya naik ini dek. Bang Udin, tolong geser ke pinggir ya.",
+        "effects": { "energi": -10, "ketertiban": 10, "respek_warga": -10, "emosi_komandan": 30 },
+        "setFlag": "gerobak_tertib",
+        "completeMission": "m_cilok",
+        "next": null
+      }
+    }
+  },
+  "kasus_coretan_intro": {
+    "nodes": {
+      "start": {
+        "speaker": "Raka (Anak Tongkrongan)",
+        "portrait": "raka",
+        "expression": "netral",
+        "text": "Woy anak Prabu, jangan ganggu dulu lah. Gue lagi mengekspresikan luka hati nih di tembok Hutan Jati. Liat deh tulisan gue, Aku tanpamu bagaikan cilok tanpa bumbu.",
+        "choices": [
+          {
+            "label": "Ajak bersihin bareng terus ganti jadi mural keren [Persuasif]",
+            "action": {
+              "type": "start_minigame",
+              "game": "bersih_tata",
+              "missionId": "m_coretan",
+              "onWinNode": "respon_luluh",
+              "onLoseNode": "respon_gagal"
+            }
+          },
+          {
+            "label": "Foto mukanya terus ancam lapor guru BK [Tegas]",
+            "next": "respon_kesal"
+          },
+          {
+            "label": "Panggil Backup Satpol PP! [Eskalasi]",
+            "action": {
+              "type": "call_backup",
+              "severity": "RINGAN",
+              "missionId": "m_coretan",
+              "onCompleteNode": "respon_komandan_ngomel"
+            }
+          }
+        ]
+      },
+      "respon_luluh": {
+        "speaker": "Raka (Anak Tongkrongan)",
+        "portrait": "raka",
+        "expression": "senang",
+        "text": "Anjay, keren juga jadinya tembok Hutan Jati kita. Ternyata gambar bareng gini lebih asik daripada nyoret galau. Makasih ya bro nggak langsung cepuin gue.",
+        "effects": { "energi": -15, "ketertiban": 15, "respek_warga": 15 },
+        "setFlag": "tembok_bersih",
+        "completeMission": "m_coretan",
+        "next": null
+      },
+      "respon_gagal": {
+        "speaker": "Raka (Anak Tongkrongan)",
+        "portrait": "raka",
+        "expression": "kaget",
+        "text": "Yah catnya malah belepotan kemana-mana bro. Istirahat dulu gih, ntar kita rapihin lagi.",
+        "effects": { "energi": -10 },
+        "next": null
+      },
+      "respon_kesal": {
+        "speaker": "Raka (Anak Tongkrongan)",
+        "portrait": "raka",
+        "expression": "kesal",
+        "text": "Dih cepu banget lu mentang-mentang pakai pin Prabu. Yaudah nih gue hapus sendiri, puas lu.",
+        "effects": { "energi": -10, "ketertiban": 12, "respek_warga": -15 },
+        "setFlag": "tembok_bersih",
+        "completeMission": "m_coretan",
+        "next": null
+      },
+      "respon_komandan_ngomel": {
+        "speaker": "Pak Komandan (Satpol PP)",
+        "portrait": "pak_komandan",
+        "expression": "kesal",
+        "text": "Ya ampun dek, cuma coretan anak patah hati di tembok sekolah kamu panggil satu regu patroli. Kamu mau bikin saya pingsan di Hutan Jati ya.",
+        "effects": { "energi": -10, "ketertiban": 10, "respek_warga": -10, "emosi_komandan": 30 },
+        "setFlag": "tembok_bersih",
+        "completeMission": "m_coretan",
+        "next": null
+      }
+    }
+  },
+  "kasus_hoaks_intro": {
+    "nodes": {
+      "start": {
+        "speaker": "Bu Kantin",
+        "portrait": "bu_kantin",
+        "expression": "kaget",
+        "text": "Dek tolongin ibu dong. Anak-anak di kantin pada heboh gara-gara pesan berantai di grup WA. Katanya sore ini sekolah sebelah mau dateng ke jalur pasar. Padahal ibu cek ke tukang sayur, nggak ada apa-apa tuh.",
+        "choices": [
+          {
+            "label": "Bantu tenangin anak-anak dan jelasin fakta aslinya [Persuasif]",
+            "action": {
+              "type": "start_minigame",
+              "game": "adu_pantun",
+              "missionId": "m_hoaks",
+              "onWinNode": "respon_luluh",
+              "onLoseNode": "respon_gagal"
+            }
+          },
+          {
+            "label": "Suruh semua siswa bubar paksa dan sita HP yang nyebar [Tegas]",
+            "next": "respon_kesal"
+          },
+          {
+            "label": "Panggil Backup Satpol PP buat cek jalur pasar [Eskalasi]",
+            "action": {
+              "type": "call_backup",
+              "severity": "SEDANG",
+              "missionId": "m_hoaks",
+              "onCompleteNode": "respon_komandan_siaga"
+            }
+          }
+        ]
+      },
+      "respon_luluh": {
+        "speaker": "Bu Kantin",
+        "portrait": "bu_kantin",
+        "expression": "senang",
+        "text": "Alhamdulillah pada tenang semua setelah kamu jelasin pelan-pelan. Emang jempol tuh kadang lebih cepet daripada otak ya dek.",
+        "effects": { "energi": -15, "ketertiban": 15, "respek_warga": 15 },
+        "setFlag": "hoaks_terbongkar",
+        "completeMission": "m_hoaks",
+        "next": null
+      },
+      "respon_gagal": {
+        "speaker": "Bu Kantin",
+        "portrait": "bu_kantin",
+        "expression": "netral",
+        "text": "Aduh anak-anak masih pada panik nih dek. Coba tarik napas dulu terus ajak ngobrol lagi ya.",
+        "effects": { "energi": -10 },
+        "next": null
+      },
+      "respon_kesal": {
+        "speaker": "Bu Kantin",
+        "portrait": "bu_kantin",
+        "expression": "kesal",
+        "text": "Waduh dek, mereka emang bubar sih, tapi pada ngedumel katanya kamu sok galak main sita HP segala.",
+        "effects": { "energi": -10, "ketertiban": 12, "respek_warga": -15 },
+        "setFlag": "hoaks_terbongkar",
+        "completeMission": "m_hoaks",
+        "next": null
+      },
+      "respon_komandan_siaga": {
+        "speaker": "Pak Komandan (Satpol PP)",
+        "portrait": "pak_komandan",
+        "expression": "netral",
+        "text": "Oke saya udah keliling jalur pasar, aman terkendali. Ini cuma hoaks doang dek. Lain kali cek fakta dulu bareng warga sebelum pencet tombol darurat ya.",
+        "effects": { "energi": -10, "ketertiban": 12, "respek_warga": -5, "emosi_komandan": 15 },
+        "setFlag": "hoaks_terbongkar",
+        "completeMission": "m_hoaks",
+        "next": null
+      }
+    }
+  },
+  "kasus_bolos_intro": {
+    "nodes": {
+      "start": {
+        "speaker": "Raka (Anak Tongkrongan)",
+        "portrait": "raka",
+        "expression": "netral",
+        "text": "Ssst diem lu. Gue cuma ngadem bentar di belakang kantin, pelajaran matematika hari ini bikin kepala gue ngebul. Jangan bilang siapa-siapa ya.",
+        "choices": [
+          {
+            "label": "Ajak ngobrol santai terus bujuk balik ke kelas [Persuasif]",
+            "action": {
+              "type": "start_minigame",
+              "game": "adu_pantun",
+              "missionId": "m_bolos",
+              "onWinNode": "respon_luluh",
+              "onLoseNode": "respon_gagal"
+            }
+          },
+          {
+            "label": "Teriak manggil guru piket sekarang juga [Tegas]",
+            "next": "respon_kesal"
+          },
+          {
+            "label": "Panggil Backup Satpol PP! [Eskalasi]",
+            "action": {
+              "type": "call_backup",
+              "severity": "RINGAN",
+              "missionId": "m_bolos",
+              "onCompleteNode": "respon_komandan_ngomel"
+            }
+          }
+        ]
+      },
+      "respon_luluh": {
+        "speaker": "Raka (Anak Tongkrongan)",
+        "portrait": "raka",
+        "expression": "senang",
+        "text": "Bener juga kata lu, kalau gue ketahuan bolos terus ntar orang tua gue yang repot dipanggil ke sekolah. Yaudah gue balik ke kelas deh, makasih bro.",
+        "effects": { "energi": -15, "ketertiban": 15, "respek_warga": 15 },
+        "setFlag": "geng_bolos_insaf",
+        "completeMission": "m_bolos",
+        "next": null
+      },
+      "respon_gagal": {
+        "speaker": "Raka (Anak Tongkrongan)",
+        "portrait": "raka",
+        "expression": "netral",
+        "text": "Ah lu ceramah mulu kayak dosen. Gue masih males gerak nih, coba bujuk lagi ntar.",
+        "effects": { "energi": -10 },
+        "next": null
+      },
+      "respon_kesal": {
+        "speaker": "Raka (Anak Tongkrongan)",
+        "portrait": "raka",
+        "expression": "kesal",
+        "text": "Parah lu, temen sendiri dicepuin. Liat aja nanti nggak ada yang mau nongkrong sama lu lagi.",
+        "effects": { "energi": -10, "ketertiban": 12, "respek_warga": -15 },
+        "setFlag": "geng_bolos_insaf",
+        "completeMission": "m_bolos",
+        "next": null
+      },
+      "respon_komandan_ngomel": {
+        "speaker": "Pak Komandan (Satpol PP)",
+        "portrait": "pak_komandan",
+        "expression": "kesal",
+        "text": "DEK. Anak bolos di dalam lingkungan sekolah itu urusan guru piket sama kamu, bukan urusan patroli jalan raya. Saya udah mau minum obat darah tinggi nih.",
+        "effects": { "energi": -10, "ketertiban": 10, "respek_warga": -10, "emosi_komandan": 30 },
+        "setFlag": "geng_bolos_insaf",
+        "completeMission": "m_bolos",
+        "next": null
+      }
+    }
+  },
+  "kasus_spanduk_intro": {
+    "nodes": {
+      "start": {
+        "speaker": "Mas Parkir",
+        "portrait": "mas_parkir",
+        "expression": "netral",
+        "text": "Eh dek Prabu, liat tuh spanduk promo pinjol ilegal nempel persis nutupin rambu jalan depan sekolah. Tadi motor hampir senggolan gara-gara nggak keliatan.",
+        "choices": [
+          {
+            "label": "Ajak Mas Parkir kerja bakti copot bareng [Persuasif]",
+            "action": {
+              "type": "start_minigame",
+              "game": "bersih_tata",
+              "missionId": "m_spanduk",
+              "onWinNode": "respon_luluh",
+              "onLoseNode": "respon_gagal"
+            }
+          },
+          {
+            "label": "Marahin Mas Parkir karena dibiarin aja dari pagi [Tegas]",
+            "next": "respon_kesal"
+          },
+          {
+            "label": "Panggil Backup Satpol PP buat penertiban [Eskalasi]",
+            "action": {
+              "type": "call_backup",
+              "severity": "SEDANG",
+              "missionId": "m_spanduk",
+              "onCompleteNode": "respon_komandan_ok"
+            }
+          }
+        ]
+      },
+      "respon_luluh": {
+        "speaker": "Mas Parkir",
+        "portrait": "mas_parkir",
+        "expression": "senang",
+        "text": "Mantap dek, akhirnya rambu jalannya keliatan lagi. Kalau kompak sama warga gini kan Jl. Bendungan Melayu jadi aman.",
+        "effects": { "energi": -15, "ketertiban": 15, "respek_warga": 15 },
+        "setFlag": "spanduk_rapi",
+        "completeMission": "m_spanduk",
+        "next": null
+      },
+      "respon_gagal": {
+        "speaker": "Mas Parkir",
+        "portrait": "mas_parkir",
+        "expression": "kaget",
+        "text": "Waduh talinya keras banget dek, belum lepas nih. Coba lagi pelan-pelan ya.",
+        "effects": { "energi": -10 },
+        "next": null
+      },
+      "respon_kesal": {
+        "speaker": "Mas Parkir",
+        "portrait": "mas_parkir",
+        "expression": "kesal",
+        "text": "Lah kok abang yang kena omel sih, kan bukan abang yang masang. Yaudah nih abang copotin sendiri, galak bener jadi anak sekolah.",
+        "effects": { "energi": -10, "ketertiban": 12, "respek_warga": -15 },
+        "setFlag": "spanduk_rapi",
+        "completeMission": "m_spanduk",
+        "next": null
+      },
+      "respon_komandan_ok": {
+        "speaker": "Pak Komandan (Satpol PP)",
+        "portrait": "pak_komandan",
+        "expression": "netral",
+        "text": "Bagus dek, spanduk liar yang nutupin rambu emang masuk pelanggaran ketertiban umum. Tim saya langsung angkut ya.",
+        "effects": { "energi": -10, "ketertiban": 15, "respek_warga": 5, "emosi_komandan": 10 },
+        "setFlag": "spanduk_rapi",
+        "completeMission": "m_spanduk",
+        "next": null
+      }
+    }
+  },
+  "kasus_klimaks1_intro": {
+    "nodes": {
+      "start": {
+        "speaker": "Raka (Anak Tongkrongan)",
+        "portrait": "raka",
+        "expression": "kaget",
+        "text": "Bro gawat. Kali ini bukan hoaks, ada akun anonim di sosmed nantangin anak-anak buat kumpul besok pulang sekolah di depan gerbang. Anak tongkrongan udah mulai kepancing emosinya nih.",
+        "choices": [
+          {
+            "label": "Bujuk Raka bantu redam emosi temen-temennya [Persuasif]",
+            "action": {
+              "type": "start_minigame",
+              "game": "adu_pantun",
+              "missionId": "m_klimaks_1",
+              "onWinNode": "respon_luluh",
+              "onLoseNode": "respon_gagal"
+            }
+          },
+          {
+            "label": "Ancam bakal laporin semua nama anak tongkrongan [Tegas]",
+            "next": "respon_kesal"
+          },
+          {
+            "label": "Panggil Backup Satpol PP buat sosialisasi pencegahan [Eskalasi]",
+            "action": {
+              "type": "call_backup",
+              "severity": "SEDANG",
+              "missionId": "m_klimaks_1",
+              "onCompleteNode": "respon_komandan_siap"
+            }
+          }
+        ]
+      },
+      "respon_luluh": {
+        "speaker": "Raka (Anak Tongkrongan)",
+        "portrait": "raka",
+        "expression": "senang",
+        "text": "Siap bro, gue percaya sama lu. Gue bakal bilangin anak-anak jangan ada yang terpancing besok. Kita jaga nama baik Sepoeltura.",
+        "effects": { "energi": -15, "ketertiban": 15, "respek_warga": 15 },
+        "setFlag": "provokasi_redam",
+        "completeMission": "m_klimaks_1",
+        "next": null
+      },
+      "respon_gagal": {
+        "speaker": "Raka (Anak Tongkrongan)",
+        "portrait": "raka",
+        "expression": "kesal",
+        "text": "Susah bro, mereka lagi panas banget. Coba lu yakinin gue lagi deh.",
+        "effects": { "energi": -10 },
+        "next": null
+      },
+      "respon_kesal": {
+        "speaker": "Raka (Anak Tongkrongan)",
+        "portrait": "raka",
+        "expression": "kesal",
+        "text": "Terserah lu deh, gue males ikut campur kalau cara lu ngancem gitu.",
+        "effects": { "energi": -10, "ketertiban": 10, "respek_warga": -15 },
+        "setFlag": "provokasi_redam",
+        "completeMission": "m_klimaks_1",
+        "next": null
+      },
+      "respon_komandan_siap": {
+        "speaker": "Pak Komandan (Satpol PP)",
+        "portrait": "pak_komandan",
+        "expression": "netral",
+        "text": "Nah ini baru laporan deteksi dini yang bener. Besok saya siapkan personel jaga di sekitar Jl. Bendungan Melayu ya dek.",
+        "effects": { "energi": -10, "ketertiban": 15, "respek_warga": 5, "emosi_komandan": 5 },
+        "setFlag": "provokasi_redam",
+        "completeMission": "m_klimaks_1",
+        "next": null
+      }
+    }
+  },
+  "kasus_klimaks2_intro": {
+    "nodes": {
+      "start": {
+        "speaker": "Mas Parkir",
+        "portrait": "mas_parkir",
+        "expression": "kaget",
+        "text": "Dek cepat ke sini. Udah ada rombongan luar nongkrong di ujung jalan Bendungan Melayu teriak-teriak mancing keributan. Kalau nggak cepet ditangani bisa pecah tawuran ini.",
+        "choices": [
+          {
+            "label": "Panggil Backup Satpol PP sekarang juga! [Eskalasi Tepat]",
+            "action": {
+              "type": "call_backup",
+              "severity": "BERAT",
+              "missionId": "m_klimaks_2",
+              "onCompleteNode": "respon_komandan_epik"
+            }
+          },
+          {
+            "label": "Coba maju sendiri mediasi tanpa backup [Persuasif Nekat]",
+            "action": {
+              "type": "start_minigame",
+              "game": "adu_pantun",
+              "missionId": "m_klimaks_2",
+              "onWinNode": "respon_luluh",
+              "onLoseNode": "respon_gagal"
+            }
+          },
+          {
+            "label": "Teriak ngusir dari jauh sendirian [Tegas Nekat]",
+            "next": "respon_nekat"
+          }
+        ]
+      },
+      "respon_komandan_epik": {
+        "speaker": "Pak Komandan (Satpol PP)",
+        "portrait": "pak_komandan",
+        "expression": "senang",
+        "text": "Kerja bagus dek Prabu. Kamu tau kapan harus mediasi dan kapan harus koordinasi sama aparat. Rombongan luar udah kita bubarkan secara humanis tanpa ada yang luka. SMAN 110 aman.",
+        "effects": { "energi": -15, "ketertiban": 25, "respek_warga": 15, "emosi_komandan": -20 },
+        "setFlag": "konflik_damai",
+        "completeMission": "m_klimaks_2",
+        "next": null
+      },
+      "respon_luluh": {
+        "speaker": "Mas Parkir",
+        "portrait": "mas_parkir",
+        "expression": "senang",
+        "text": "Gila nyali lu gede banget dek. Untung warga sekitar ikut bantu misahin jadi mereka langsung bubar. Tapi lain kali kalau kasus berat gini langsung panggil Satpol PP aja ya.",
+        "effects": { "energi": -20, "ketertiban": 20, "respek_warga": 20 },
+        "setFlag": "konflik_damai",
+        "completeMission": "m_klimaks_2",
+        "next": null
+      },
+      "respon_gagal": {
+        "speaker": "Mas Parkir",
+        "portrait": "mas_parkir",
+        "expression": "kaget",
+        "text": "Aduh mereka nggak mau dengerin dek, malah makin rame. Cepet panggil Satpol PP sekarang sebelum makin parah.",
+        "effects": { "energi": -15, "ketertiban": -10 },
+        "next": null
+      },
+      "respon_nekat": {
+        "speaker": "Mas Parkir",
+        "portrait": "mas_parkir",
+        "expression": "kesal",
+        "text": "Waduh dek malah jadi saling lempar ejekan untung warga cepet turun tangan. Jalanan sempat macet total nih.",
+        "effects": { "energi": -15, "ketertiban": -15, "respek_warga": -10 },
+        "setFlag": "konflik_damai",
+        "completeMission": "m_klimaks_2",
+        "next": null
+      }
+    }
+  },
+  "komandan_salah_sambung": {
+    "nodes": {
+      "start": {
+        "speaker": "Pak Komandan (Satpol PP)",
+        "portrait": "pak_komandan",
+        "expression": "kesal",
+        "text": "Halo? Siapa ini?! Nggak ada kejadian apa-apa kok main pencet telepon darurat! Kamu lagi ngetes pulsa apa gimana sih dek?!",
+        "effects": { "emosi_komandan": 15 },
+        "next": null
+      }
+    }
+  },
+  "udin_idle": {
+    "nodes": {
+      "start": {
+        "speaker": "Bang Udin (Cilok)",
+        "portrait": "bang_udin",
+        "expression": "senang",
+        "text": "Cilok anget nih dek, cocok buat ngisi energi habis patroli keliling Sepoeltura.",
+        "next": null
+      }
+    }
+  },
+  "komandan_idle": {
+    "nodes": {
+      "start": {
+        "speaker": "Pak Komandan (Satpol PP)",
+        "portrait": "pak_komandan",
+        "expression": "netral",
+        "text": "Selamat ya dek, kamu resmi jadi anggota Prabu SMAN 110. Inget pesen saya, tugas kamu bukan jadi satpam galak atau tukang adu domba.",
+        "next": "lanjut"
+      },
+      "lanjut": {
+        "speaker": "Pak Komandan (Satpol PP)",
+        "portrait": "pak_komandan",
+        "expression": "senang",
+        "text": "Ajak temen sama warga sekitar ngobrol baik-baik. Kalau ada masalah berat banget kayak potensi tawuran, baru panggil saya. Jangan dikit-dikit pencet tombol darurat, paham ya.",
+        "next": null
+      }
+    }
+  },
+  "raka_idle": {
+    "nodes": {
+      "start": {
+        "speaker": "Raka (Anak Tongkrongan)",
+        "portrait": "raka",
+        "expression": "netral",
+        "text": "Santai bro, hari ini gue jadi warga teladan dulu. Nggak bikin ulah kok.",
+        "next": null
+      }
+    }
+  },
+  "kantin_idle": {
+    "nodes": {
+      "start": {
+        "speaker": "Bu Kantin",
+        "portrait": "bu_kantin",
+        "expression": "senang",
+        "text": "Kalau capek patroli, inget pulang lewat Pos Jaga ya dek. Jangan sampai pingsan di lapangan.",
+        "next": null
+      }
+    }
+  },
+  "parkir_idle": {
+    "nodes": {
+      "start": {
+        "speaker": "Mas Parkir",
+        "portrait": "mas_parkir",
+        "expression": "netral",
+        "text": "Jalur Bendungan Melayu aman lancar jaya dek. Tetap semangat ya duta ketertiban.",
+        "next": null
+      }
+    }
+  }
+}

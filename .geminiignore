@@ -1,0 +1,9 @@
+assets/
+vendor/
+*.png
+*.jpg
+*.mp3
+*.wav
+*.ogg
+*.woff2
+node_modules/

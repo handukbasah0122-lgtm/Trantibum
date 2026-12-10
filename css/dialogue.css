@@ -1,0 +1,280 @@
+/* ==========================================================================
+   Trantibum Chaos: Duta 110 — Mesin Dialog Visual Novel & Potret (Plan 2.2)
+   ========================================================================== */
+
+#dialogue-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: none;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding:
+    calc(12px + env(safe-area-inset-top, 0px))
+    calc(14px + env(safe-area-inset-right, 0px))
+    calc(12px + env(safe-area-inset-bottom, 0px))
+    calc(14px + env(safe-area-inset-left, 0px));
+  background: rgba(2, 6, 23, 0.36);
+  pointer-events: auto;
+}
+
+#dialogue-overlay.is-open {
+  display: flex;
+}
+
+.dialogue-wrapper {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Pilihan Opsi Dialog (muncul di atas kotak dialog saat typewriter selesai) */
+.dialogue-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: stretch;
+  max-height: 46vh;
+  overflow-y: auto;
+}
+
+.dialogue-choices.is-hidden {
+  display: none;
+}
+
+.dialogue-choice-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(250, 204, 21, 0.55);
+  background: rgba(15, 23, 42, 0.94);
+  color: #f8fafc;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  transition: transform 0.08s ease, background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.dialogue-choice-btn:hover:not(:disabled) {
+  background: rgba(30, 41, 59, 0.98);
+  border-color: #facc15;
+}
+
+.dialogue-choice-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.dialogue-choice-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  border-color: rgba(148, 163, 184, 0.35);
+  color: #94a3b8;
+}
+
+.dialogue-choice-tag {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.3px;
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.dialogue-choice-btn:disabled .dialogue-choice-tag {
+  background: rgba(100, 116, 139, 0.25);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+/* Kotak Dialog Utama */
+.dialogue-box {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px solid #f59e0b;
+  background: rgba(15, 23, 42, 0.95);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+}
+
+/* Slot Potret Avatar Fallback HTML (4 Enum Ekspresi: netral, senang, kesal, kaget) */
+.dialogue-portrait-slot {
+  flex-shrink: 0;
+  width: 78px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.portrait-avatar {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: 12px;
+  border: 2px solid #64748b;
+  background: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-pixel);
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.22);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom center;
+  border-radius: 10px;
+  display: block;
+}
+
+.portrait-img.is-hidden,
+#dialogue-portrait-initials.is-hidden {
+  display: none;
+}
+
+.portrait-avatar[data-character="bang_udin"] { background: #c2410c; }
+.portrait-avatar[data-character="pak_komandan"] { background: #854d0e; }
+.portrait-avatar[data-character="raka"] { background: #7e22ce; }
+.portrait-avatar[data-character="bu_kantin"] { background: #be185d; }
+.portrait-avatar[data-character="mas_parkir"] { background: #0f766e; }
+
+.portrait-avatar.expr-netral { border-color: #94a3b8; }
+.portrait-avatar.expr-senang { border-color: #4ade80; }
+.portrait-avatar.expr-kesal { border-color: #f87171; }
+.portrait-avatar.expr-kaget { border-color: #facc15; }
+
+.portrait-expr-badge {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #0f172a;
+  border: 1.5px solid rgba(248, 250, 252, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.portrait-expr-label {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #cbd5e1;
+}
+
+/* Konten Teks & Pembicara */
+.dialogue-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.dialogue-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dialogue-speaker {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: #f59e0b;
+  color: #0f172a;
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.dialogue-text {
+  margin: 0;
+  min-height: 44px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #f8fafc;
+  word-wrap: break-word;
+}
+
+.dialogue-hint {
+  align-self: flex-end;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: #fcd34d;
+  opacity: 0.9;
+}
+
+.dialogue-hint.is-hidden {
+  visibility: hidden;
+}
+
+/* Responsif untuk layar HP landscape pendek (640x360) */
+@media (max-height: 420px), (max-width: 720px) {
+  #dialogue-overlay {
+    padding:
+      calc(8px + env(safe-area-inset-top, 0px))
+      calc(10px + env(safe-area-inset-right, 0px))
+      calc(8px + env(safe-area-inset-bottom, 0px))
+      calc(10px + env(safe-area-inset-left, 0px));
+  }
+
+  .dialogue-box {
+    padding: 9px 11px;
+    gap: 10px;
+  }
+
+  .dialogue-portrait-slot {
+    width: 62px;
+  }
+
+  .portrait-avatar {
+    width: 54px;
+    height: 54px;
+    font-size: 18px;
+  }
+
+  .dialogue-text {
+    min-height: 36px;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  .dialogue-choice-btn {
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+}

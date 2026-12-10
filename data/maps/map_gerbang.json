@@ -1,0 +1,59 @@
+{
+  "id": "map_gerbang",
+  "name": "Gerbang SMAN 110 (Jl. Bendungan Melayu)",
+  "width": 24,
+  "height": 15,
+  "tileSize": 32,
+  "spawnDefault": { "tx": 11, "ty": 9 },
+  "walls": [
+    { "tx": 0, "ty": 0, "w": 10, "h": 2 },
+    { "tx": 14, "ty": 0, "w": 10, "h": 2 },
+    { "tx": 10, "ty": 0, "w": 4, "h": 1 },
+    { "tx": 0, "ty": 2, "w": 1, "h": 12 },
+    { "tx": 23, "ty": 2, "w": 1, "h": 5 },
+    { "tx": 23, "ty": 10, "w": 1, "h": 4 },
+    { "tx": 0, "ty": 14, "w": 24, "h": 1 },
+    { "tx": 9, "ty": 2, "w": 1, "h": 2 },
+    { "tx": 14, "ty": 2, "w": 1, "h": 2 }
+  ],
+  "portals": [
+    { "tx": 11, "ty": 1, "targetMap": "map_halaman", "targetTile": { "tx": 10, "ty": 10 } },
+    { "tx": 12, "ty": 1, "targetMap": "map_halaman", "targetTile": { "tx": 11, "ty": 10 } },
+    { "tx": 23, "ty": 8, "targetMap": "map_gang", "targetTile": { "tx": 1, "ty": 6 } }
+  ],
+  "interactables": [
+    {
+      "id": "pos_jaga",
+      "tx": 3,
+      "ty": 5,
+      "spriteKey": "prop_pos_jaga",
+      "label": "Pos Jaga (Akhiri Patroli)",
+      "action": "end_day",
+      "solid": true
+    }
+  ],
+  "props": [
+    {
+      "id": "prop_gerobak_udin",
+      "flag": "gerobak_tertib",
+      "before": { "tx": 11, "ty": 5, "spriteKey": "prop_gerobak", "solid": true },
+      "after": { "tx": 17, "ty": 11, "spriteKey": "prop_gerobak", "solid": true }
+    },
+    {
+      "id": "prop_spanduk_liar",
+      "flag": "spanduk_rapi",
+      "before": { "tx": 6, "ty": 3, "spriteKey": "prop_spanduk", "solid": true },
+      "after": null
+    }
+  ],
+  "sideTasks": [
+    {
+      "id": "sampah_gerbang_1",
+      "tx": 5,
+      "ty": 11,
+      "label": "Pungut Sampah Plastik",
+      "energiCost": 5,
+      "ketertibanGain": 2
+    }
+  ]
+}

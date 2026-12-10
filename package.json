@@ -1,0 +1,14 @@
+{
+  "name": "trantibum-chaos-duta-404",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trantibum Chaos: Duta 404 - 2D Top-Down RPG / Life-Sim Komedi Satir",
+  "scripts": {
+    "build:web": "node -e \"const fs=require('fs');fs.rmSync('www',{recursive:true,force:true});fs.mkdirSync('www',{recursive:true});fs.copyFileSync('index.html','www/index.html');for(const d of['css','js','data','assets','vendor'])if(fs.existsSync(d))fs.cpSync(d,'www/'+d,{recursive:true});\""
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  }
+}

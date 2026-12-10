@@ -1,0 +1,778 @@
+/* ==========================================================================
+   Trantibum Chaos: Duta 110 — HUD Topbar, Delta Animasi & Ponsel Prabu (Plan 2.1)
+   ========================================================================== */
+
+/* Pemblokir klik global saat inputState !== "EXPLORE" agar tidak tembus ke canvas */
+#ui-input-blocker {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: none;
+  pointer-events: none;
+  background: transparent;
+}
+
+#ui-input-blocker.is-active {
+  display: block;
+  pointer-events: auto;
+}
+
+/* Top Bar HUD Mobile-First (menempel ke viewport + safe-area) */
+#hud-topbar {
+  position: fixed;
+  top: calc(8px + env(safe-area-inset-top, 0px));
+  left: calc(10px + env(safe-area-inset-left, 0px));
+  right: calc(10px + env(safe-area-inset-right, 0px));
+  z-index: 30;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.hud-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hud-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 9px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.38);
+  color: var(--text-light);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.1;
+  backdrop-filter: blur(4px);
+}
+
+.hud-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* Hari & Waktu */
+.hud-day-label {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  color: #f8fafc;
+}
+
+.hud-time-badge {
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.hud-time-badge.is-pagi {
+  background: rgba(56, 189, 248, 0.22);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+
+.hud-time-badge.is-siang {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.hud-time-badge.is-sore {
+  background: rgba(168, 85, 247, 0.24);
+  color: #d8b4fe;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+}
+
+/* Bar Energi */
+.hud-energy-pill {
+  gap: 7px;
+}
+
+.hud-energy-pill .hud-icon {
+  color: #facc15;
+}
+
+.hud-energy-track {
+  width: 68px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(51, 65, 85, 0.9);
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.hud-energy-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22c55e, #84cc16);
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.hud-energy-pill.is-low .hud-energy-fill {
+  background: linear-gradient(90deg, #ef4444, #f97316);
+}
+
+.hud-energy-value {
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: #e2e8f0;
+  min-width: 44px;
+  text-align: right;
+}
+
+/* 3 Indikator Stat (Ketertiban, Respek Warga, Emosi Komandan) */
+.hud-stat-pill {
+  gap: 5px;
+}
+
+.hud-stat-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.hud-stat-val {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.hud-stat-pill[data-stat="ketertiban"] .hud-icon {
+  color: #38bdf8;
+}
+
+.hud-stat-pill[data-stat="respek_warga"] .hud-icon {
+  color: #4ade80;
+}
+
+.hud-stat-pill[data-stat="emosi_komandan"] .hud-icon {
+  color: #fb7185;
+}
+
+/* Animasi Delta (+10, -5) */
+.hud-delta {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 2px);
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 40;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  animation: hudDeltaFloat 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hud-delta.is-positive {
+  color: #4ade80;
+  background: rgba(20, 83, 45, 0.88);
+  border: 1px solid rgba(74, 222, 128, 0.5);
+}
+
+.hud-delta.is-negative {
+  color: #f87171;
+  background: rgba(127, 29, 29, 0.88);
+  border: 1px solid rgba(248, 113, 113, 0.5);
+}
+
+@keyframes hudDeltaFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -2px) scale(0.85);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, 4px) scale(1.06);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-50%, 14px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 22px) scale(0.95);
+  }
+}
+
+/* Tombol Ikon Ponsel Prabu */
+#btn-ponsel-prabu {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 44px;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 2px solid #f59e0b;
+  background: rgba(15, 23, 42, 0.92);
+  color: #fef08a;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  transition: transform 0.08s ease, background-color 0.14s ease;
+}
+
+#btn-ponsel-prabu:hover {
+  background: rgba(30, 41, 59, 0.98);
+}
+
+#btn-ponsel-prabu:active {
+  transform: scale(0.93);
+}
+
+#btn-ponsel-prabu .hud-icon {
+  width: 17px;
+  height: 17px;
+  color: #facc15;
+}
+
+/* Modal Backdrop & Placeholder Ponsel Prabu (memblokir klik ke canvas) */
+#modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding:
+    calc(14px + env(safe-area-inset-top, 0px))
+    calc(14px + env(safe-area-inset-right, 0px))
+    calc(14px + env(safe-area-inset-bottom, 0px))
+    calc(14px + env(safe-area-inset-left, 0px));
+  background: rgba(2, 6, 23, 0.74);
+  backdrop-filter: blur(3px);
+  pointer-events: auto;
+}
+
+#modal-backdrop.is-open {
+  display: flex;
+}
+
+.prabu-modal {
+  width: 100%;
+  max-width: 460px;
+  max-height: 100%;
+  overflow-y: auto;
+  border-radius: 14px;
+  border: 2px solid #f59e0b;
+  background: #0f172a;
+  color: var(--text-light);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+}
+
+.prabu-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(30, 41, 59, 0.72);
+}
+
+.prabu-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  color: #fef08a;
+}
+
+.prabu-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.prabu-modal-close:active {
+  transform: scale(0.92);
+}
+
+.prabu-modal-body {
+  padding: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.prabu-modal-status {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fcd34d;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+}
+
+.prabu-modal-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+.prabu-summary-item {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(30, 41, 59, 0.68);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.prabu-summary-item span {
+  display: block;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.prabu-summary-item strong {
+  font-size: 14px;
+  color: #f8fafc;
+}
+
+.prabu-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.prabu-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #f59e0b;
+  background: #d97706;
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.prabu-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(30, 41, 59, 0.9);
+  color: #e2e8f0;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.prabu-btn-endday {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #38bdf8;
+  background: #0284c7;
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.prabu-btn-primary:active,
+.prabu-btn-secondary:active,
+.prabu-btn-endday:active {
+  transform: scale(0.96);
+}
+
+.prabu-modal.is-hidden {
+  display: none;
+}
+
+.prabu-recap-alert {
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(220, 38, 38, 0.18);
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  color: #fecaca;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.prabu-recap-alert.is-hidden {
+  display: none;
+}
+
+/* Ponsel Prabu — Tab Navigasi, Daftar Misi & Gosip Warga (Plan 3.1) */
+.prabu-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.prabu-summary-strip .prabu-summary-item {
+  padding: 6px 8px;
+}
+
+.prabu-summary-strip .prabu-summary-item span {
+  font-size: 10px;
+}
+
+.prabu-summary-strip .prabu-summary-item strong {
+  font-size: 12px;
+}
+
+.prabu-modal-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.prabu-tab-btn {
+  flex: 1;
+  min-height: 44px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(30, 41, 59, 0.72);
+  color: #cbd5e1;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.prabu-tab-btn.is-active {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: #f59e0b;
+  color: #fef08a;
+}
+
+.prabu-tab-panel.is-hidden {
+  display: none;
+}
+
+.prabu-mission-list,
+.prabu-gossip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 165px;
+  overflow-y: auto;
+  margin-bottom: 12px;
+  padding-right: 2px;
+}
+
+.prabu-mission-card,
+.prabu-gossip-card {
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: rgba(30, 41, 59, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+}
+
+.prabu-mission-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.prabu-mission-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.prabu-mission-badges {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.prabu-badge {
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.prabu-badge.is-ringan {
+  background: rgba(34, 197, 94, 0.2);
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.45);
+}
+
+.prabu-badge.is-sedang {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.prabu-badge.is-berat {
+  background: rgba(239, 68, 68, 0.24);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.55);
+}
+
+.prabu-badge.is-carryover {
+  background: rgba(168, 85, 247, 0.22);
+  color: #d8b4fe;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+}
+
+.prabu-mission-meta {
+  font-size: 11px;
+  font-weight: 600;
+  color: #7dd3fc;
+  margin-bottom: 4px;
+}
+
+.prabu-mission-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #cbd5e1;
+}
+
+.prabu-gossip-author {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: #fde047;
+  margin-bottom: 3px;
+}
+
+.prabu-gossip-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #e2e8f0;
+}
+
+.prabu-empty-state {
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(20, 83, 45, 0.28);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  color: #bbf7d0;
+  font-size: 12px;
+  text-align: center;
+}
+
+.prabu-btn-komandan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #fb7185;
+  background: rgba(190, 18, 60, 0.85);
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.prabu-btn-komandan:active {
+  transform: scale(0.96);
+}
+
+.prabu-ponsel-feedback {
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  color: #bae6fd;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.prabu-ponsel-feedback.is-hidden {
+  display: none;
+}
+
+/* Efek Overlay Sirine Backup Satpol PP (Merah-Biru, Plan 3.2) */
+#siren-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+#siren-overlay.is-active {
+  display: flex;
+  animation: sirenPulse 0.24s steps(2, end) infinite;
+}
+
+.siren-banner {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 2px solid #ffffff;
+  background: rgba(15, 23, 42, 0.92);
+  color: #fef08a;
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+}
+
+@keyframes sirenPulse {
+  0% {
+    background: rgba(220, 38, 38, 0.42);
+    box-shadow: inset 0 0 60px rgba(239, 68, 68, 0.85);
+  }
+  50% {
+    background: rgba(37, 99, 235, 0.42);
+    box-shadow: inset 0 0 60px rgba(59, 130, 246, 0.85);
+  }
+  100% {
+    background: rgba(220, 38, 38, 0.42);
+    box-shadow: inset 0 0 60px rgba(239, 68, 68, 0.85);
+  }
+}
+
+/* Notifikasi Event Teguran Keras Pak Komandan (emosi_komandan >= 100) */
+#hud-teguran-toast {
+  position: fixed;
+  top: calc(52px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 75;
+  display: none;
+  max-width: min(92vw, 440px);
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 2px solid #f87171;
+  background: rgba(127, 29, 29, 0.95);
+  color: #fef2f2;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+#hud-teguran-toast.is-visible {
+  display: block;
+}
+
+/* Penyesuaian layar HP landscape pendek (mis. 640x360) */
+@media (max-height: 420px), (max-width: 720px) {
+  #hud-topbar {
+    top: calc(5px + env(safe-area-inset-top, 0px));
+    left: calc(6px + env(safe-area-inset-left, 0px));
+    right: calc(6px + env(safe-area-inset-right, 0px));
+    gap: 5px;
+  }
+
+  .hud-group {
+    gap: 4px;
+  }
+
+  .hud-pill {
+    min-height: 27px;
+    padding: 3px 7px;
+    border-radius: 8px;
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .hud-day-label {
+    font-size: 11px;
+  }
+
+  .hud-time-badge {
+    font-size: 10px;
+    padding: 1px 5px;
+  }
+
+  .hud-energy-track {
+    width: 48px;
+    height: 7px;
+  }
+
+  .hud-energy-value {
+    font-size: 10px;
+    min-width: 38px;
+  }
+
+  .hud-stat-label {
+    display: none;
+  }
+
+  #btn-ponsel-prabu {
+    min-height: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .btn-ponsel-text {
+    display: none;
+  }
+}

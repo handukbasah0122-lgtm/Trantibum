@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Kontrol Mobile-First (Anti-Pillarbox 20:9, position: fixed + safe-area)
+   ========================================================================== */
+
+#touch-controls {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+#touch-controls.is-disabled {
+  opacity: 0.35;
+}
+
+/* Virtual Joystick — Kiri Bawah Viewport */
+#joystick-zone {
+  position: fixed;
+  left: calc(18px + env(safe-area-inset-left, 0px));
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  width: 112px;
+  height: 112px;
+  pointer-events: auto;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.joystick-base {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.55);
+  border: 2px solid rgba(248, 250, 252, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.joystick-knob {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(250, 204, 21, 0.88);
+  border: 2px solid #0f172a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transform: translate(0px, 0px);
+  transition: transform 0.06s ease-out;
+  pointer-events: none;
+}
+
+#joystick-zone.is-active .joystick-knob {
+  transition: none;
+  background: #facc15;
+}
+
+/* 1 Tombol Aksi Utama (INTERAKSI) — Kanan Bawah Viewport */
+#btn-interact {
+  position: fixed;
+  right: calc(18px + env(safe-area-inset-right, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  min-width: 88px;
+  height: 88px;
+  padding: 0 12px;
+  border-radius: 50%;
+  border: 3px solid #fef08a;
+  background: rgba(234, 88, 12, 0.85);
+  color: #ffffff;
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+  touch-action: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: transform 0.08s ease, background-color 0.12s ease;
+}
+
+#btn-interact:active,
+#btn-interact.is-pressed {
+  transform: scale(0.92);
+  background: #ea580c;
+}
+
+#touch-controls.is-disabled #joystick-zone,
+#touch-controls.is-disabled #btn-interact {
+  pointer-events: none;
+}

@@ -1,0 +1,12 @@
+{
+  "appId": "com.sman110.trantibumchaos",
+  "appName": "Trantibum Chaos: Duta 404",
+  "webDir": "www",
+  "orientation": "landscape",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#000000"
+  }
+}

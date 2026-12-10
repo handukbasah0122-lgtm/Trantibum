@@ -1,0 +1,45 @@
+{
+  "id": "map_gang",
+  "name": "Gang Kantin & Jalur Pasar Tugu",
+  "width": 24,
+  "height": 15,
+  "tileSize": 32,
+  "spawnDefault": { "tx": 2, "ty": 6 },
+  "walls": [
+    { "tx": 0, "ty": 0, "w": 24, "h": 2 },
+    { "tx": 0, "ty": 2, "w": 1, "h": 1 },
+    { "tx": 0, "ty": 10, "w": 1, "h": 4 },
+    { "tx": 23, "ty": 2, "w": 1, "h": 12 },
+    { "tx": 0, "ty": 14, "w": 24, "h": 1 },
+    { "tx": 7, "ty": 2, "w": 7, "h": 2 },
+    { "tx": 16, "ty": 6, "w": 3, "h": 4 }
+  ],
+  "portals": [
+    { "tx": 0, "ty": 4, "targetMap": "map_halaman", "targetTile": { "tx": 21, "ty": 7 } },
+    { "tx": 0, "ty": 6, "targetMap": "map_gerbang", "targetTile": { "tx": 21, "ty": 8 } },
+    { "tx": 0, "ty": 7, "targetMap": "map_gerbang", "targetTile": { "tx": 21, "ty": 8 } },
+    { "tx": 0, "ty": 8, "targetMap": "map_gerbang", "targetTile": { "tx": 21, "ty": 8 } }
+  ],
+  "interactables": [
+    {
+      "id": "meja_kantin",
+      "tx": 10,
+      "ty": 5,
+      "spriteKey": "prop_gerobak",
+      "label": "Meja Kantin Sepoeltura",
+      "action": "inspect",
+      "solid": true
+    }
+  ],
+  "props": [],
+  "sideTasks": [
+    {
+      "id": "sampah_gang_1",
+      "tx": 14,
+      "ty": 11,
+      "label": "Pungut Sampah Gang Kantin",
+      "energiCost": 5,
+      "ketertibanGain": 2
+    }
+  ]
+}

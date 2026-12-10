@@ -1,0 +1,65 @@
+{
+  "m_cilok": {
+    "title": "Gerobak Cilok Anti-Gravitasi",
+    "day": 1,
+    "map": "map_gerbang",
+    "npcId": "bang_udin",
+    "severity": "RINGAN",
+    "description": "Gerobak Bang Udin nutupin setengah gerbang SMAN 110 di Jl. Bendungan Melayu. Bujuk geser tanpa bikin ribut.",
+    "targetFlag": "gerobak_tertib"
+  },
+  "m_coretan": {
+    "title": "Perang Coretan Galau",
+    "day": 2,
+    "map": "map_halaman",
+    "npcId": "raka",
+    "severity": "RINGAN",
+    "description": "Raka mengekspresikan luka hati di tembok Hutan Jati SMAN 110. Ajak bereskan sebelum guru BK murka.",
+    "targetFlag": "tembok_bersih"
+  },
+  "m_hoaks": {
+    "title": "Detektif Hoaks Grup WA Sepoeltura",
+    "day": 3,
+    "map": "map_gang",
+    "npcId": "bu_kantin",
+    "severity": "SEDANG",
+    "description": "Anak-anak di gang kantin heboh gara-gara pesan berantai hoaks. Redam kepanikan dan luruskan faktanya.",
+    "targetFlag": "hoaks_terbongkar"
+  },
+  "m_bolos": {
+    "title": "Geng Bolos Belakang Kantin",
+    "day": 4,
+    "map": "map_gang",
+    "npcId": "raka_gang",
+    "severity": "RINGAN",
+    "description": "Raka ngadem di belakang kantin menghindari matematika. Bujuk balik ke kelas secara persuasif.",
+    "targetFlag": "geng_bolos_insaf"
+  },
+  "m_spanduk": {
+    "title": "Spanduk Liar Menutup Rambu",
+    "day": 5,
+    "map": "map_gerbang",
+    "npcId": "mas_parkir",
+    "severity": "SEDANG",
+    "description": "Spanduk promo pinjol ilegal menutupi rambu jalan di depan gerbang. Amankan sebelum terjadi senggolan.",
+    "targetFlag": "spanduk_rapi"
+  },
+  "m_klimaks_1": {
+    "title": "Klimaks Fase 1: Redam Provokasi",
+    "day": 6,
+    "map": "map_halaman",
+    "npcId": "raka",
+    "severity": "SEDANG",
+    "description": "Akun anonim menantang anak-anak kumpul depan gerbang. Redam emosi tongkrongan sebelum membesar.",
+    "targetFlag": "provokasi_redam"
+  },
+  "m_klimaks_2": {
+    "title": "Klimaks Fase 2: Konfrontasi Gerbang",
+    "day": 7,
+    "map": "map_gerbang",
+    "npcId": "mas_parkir",
+    "severity": "BERAT",
+    "description": "Rombongan luar memancing keributan di ujung Jl. Bendungan Melayu. Koordinasikan penanganan tepat!",
+    "targetFlag": "konflik_damai"
+  }
+}

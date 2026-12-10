@@ -1,0 +1,77 @@
+{
+  "bang_udin": {
+    "name": "Bang Udin (Cilok)",
+    "map": "map_gerbang",
+    "tilePos": { "tx": 12, "ty": 5 },
+    "flagPositions": {
+      "gerobak_tertib": { "tx": 16, "ty": 11 }
+    },
+    "spriteKey": "spr_pkl",
+    "defaultDialogue": "udin_idle",
+    "missionDialogues": {
+      "m_cilok": "kasus_cilok_intro"
+    }
+  },
+  "pak_komandan": {
+    "name": "Pak Komandan (Satpol PP)",
+    "map": "map_gerbang",
+    "tilePos": { "tx": 4, "ty": 6 },
+    "flagPositions": {},
+    "spriteKey": "spr_satpol",
+    "defaultDialogue": "komandan_idle",
+    "missionDialogues": {}
+  },
+  "mas_parkir": {
+    "name": "Mas Parkir",
+    "map": "map_gerbang",
+    "tilePos": { "tx": 7, "ty": 4 },
+    "flagPositions": {
+      "spanduk_rapi": { "tx": 8, "ty": 5 }
+    },
+    "spriteKey": "spr_parkir",
+    "defaultDialogue": "parkir_idle",
+    "missionDialogues": {
+      "m_spanduk": "kasus_spanduk_intro",
+      "m_klimaks_2": "kasus_klimaks2_intro"
+    }
+  },
+  "raka": {
+    "name": "Raka (Anak Tongkrongan)",
+    "map": "map_halaman",
+    "tilePos": { "tx": 16, "ty": 4 },
+    "flagPositions": {
+      "tembok_bersih": { "tx": 15, "ty": 5 },
+      "provokasi_redam": { "tx": 11, "ty": 7 }
+    },
+    "spriteKey": "spr_siswa_01",
+    "defaultDialogue": "raka_idle",
+    "missionDialogues": {
+      "m_coretan": "kasus_coretan_intro",
+      "m_klimaks_1": "kasus_klimaks1_intro"
+    }
+  },
+  "raka_gang": {
+    "name": "Raka (Anak Tongkrongan)",
+    "map": "map_gang",
+    "tilePos": { "tx": 18, "ty": 4 },
+    "flagPositions": {
+      "geng_bolos_insaf": { "tx": 15, "ty": 4 }
+    },
+    "spriteKey": "spr_siswa_01",
+    "defaultDialogue": "raka_idle",
+    "missionDialogues": {
+      "m_bolos": "kasus_bolos_intro"
+    }
+  },
+  "bu_kantin": {
+    "name": "Bu Kantin",
+    "map": "map_gang",
+    "tilePos": { "tx": 10, "ty": 4 },
+    "flagPositions": {},
+    "spriteKey": "spr_kantin",
+    "defaultDialogue": "kantin_idle",
+    "missionDialogues": {
+      "m_hoaks": "kasus_hoaks_intro"
+    }
+  }
+}

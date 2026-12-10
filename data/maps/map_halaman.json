@@ -1,0 +1,54 @@
+{
+  "id": "map_halaman",
+  "name": "Halaman & Hutan Jati SMAN 110",
+  "width": 24,
+  "height": 15,
+  "tileSize": 32,
+  "spawnDefault": { "tx": 11, "ty": 10 },
+  "walls": [
+    { "tx": 0, "ty": 0, "w": 24, "h": 2 },
+    { "tx": 0, "ty": 2, "w": 1, "h": 12 },
+    { "tx": 23, "ty": 2, "w": 1, "h": 4 },
+    { "tx": 23, "ty": 9, "w": 1, "h": 5 },
+    { "tx": 0, "ty": 14, "w": 10, "h": 1 },
+    { "tx": 14, "ty": 14, "w": 10, "h": 1 },
+    { "tx": 3, "ty": 2, "w": 5, "h": 2 },
+    { "tx": 15, "ty": 2, "w": 5, "h": 1 }
+  ],
+  "portals": [
+    { "tx": 10, "ty": 14, "targetMap": "map_gerbang", "targetTile": { "tx": 11, "ty": 2 } },
+    { "tx": 11, "ty": 14, "targetMap": "map_gerbang", "targetTile": { "tx": 11, "ty": 2 } },
+    { "tx": 12, "ty": 14, "targetMap": "map_gerbang", "targetTile": { "tx": 12, "ty": 2 } },
+    { "tx": 13, "ty": 14, "targetMap": "map_gerbang", "targetTile": { "tx": 12, "ty": 2 } },
+    { "tx": 23, "ty": 7, "targetMap": "map_gang", "targetTile": { "tx": 2, "ty": 4 } }
+  ],
+  "interactables": [
+    {
+      "id": "papan_adiwiyata",
+      "tx": 6,
+      "ty": 5,
+      "spriteKey": "prop_pos_jaga",
+      "label": "Papan Adiwiyata Hutan Jati",
+      "action": "inspect",
+      "solid": true
+    }
+  ],
+  "props": [
+    {
+      "id": "prop_coretan_raka",
+      "flag": "tembok_bersih",
+      "before": { "tx": 17, "ty": 3, "spriteKey": "prop_coretan", "solid": true },
+      "after": { "tx": 17, "ty": 3, "spriteKey": "prop_mural", "solid": true }
+    }
+  ],
+  "sideTasks": [
+    {
+      "id": "sampah_halaman_1",
+      "tx": 19,
+      "ty": 10,
+      "label": "Pungut Sampah Hutan Jati",
+      "energiCost": 5,
+      "ketertibanGain": 2
+    }
+  ]
+}
